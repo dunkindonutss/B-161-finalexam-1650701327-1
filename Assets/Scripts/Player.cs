@@ -10,6 +10,12 @@ public class Player : MonoBehaviour
     [SerializeField] public float Health {  get; private set; }
     public Rigidbody2D rb;
 
+    private void Update()
+    {
+        Move();
+        Jump();
+    }
+
     public void SetMoveSpeed(float speed)
     {
         this.MoveSpeed = speed;
@@ -30,10 +36,15 @@ public class Player : MonoBehaviour
         }
     }
 
+    public void Heal(float healAmount)
+    {
+        Health += healAmount;
+    }
+
     public void Move()
     {
         float moveInput = Input.GetAxisRaw("Horizontal");
-        rb.linearVelocity = new Vector2(moveInput*moveSpeed,rb.linearVelocity.y);
+        rb.linearVelocity = new Vector2(moveInput*MoveSpeed,rb.linearVelocity.y);
     }
 
     public void Jump()

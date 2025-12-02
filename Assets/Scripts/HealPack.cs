@@ -1,16 +1,13 @@
 using UnityEngine;
 
-public class HealPack : MonoBehaviour
+public class HealPack : PowerUpBase
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public override void ApplyEffect(Player player)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        if(!IsEffectActive)
+        {
+            player.Heal(10);
+            Debug.Log($"Heal Player 10 Hp");
+        }
     }
 }
